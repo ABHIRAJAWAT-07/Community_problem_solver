@@ -1,0 +1,108 @@
+{
+  "reports": [
+    {
+      "id": "rep-101",
+      "title": "Major Pothole on Pine Street",
+      "description": "Dangerous pothole right in the middle of the active lane near Pine and 5th Ave. Cars are swerving to avoid it. High safety hazard.",
+      "category": "Pothole",
+      "priority": "high",
+      "status": "in_progress",
+      "latitude": 47.6111,
+      "longitude": -122.3364,
+      "locationName": "Pine St & 5th Ave, Seattle, WA",
+      "imageUrl": "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&q=80&w=600",
+      "reporterName": "Jameson Carter",
+      "isAnonymous": false,
+      "createdAt": "2026-06-27T12:49:08.514Z",
+      "updatedAt": "2026-06-28T12:49:08.514Z",
+      "officialNotes": "Public Works team has been dispatched to patch the lane. Barricade has been placed temporarily.",
+      "aiAnalysis": {
+        "classifiedCategory": "Pothole",
+        "suggestedPriority": "high",
+        "isEvidenceVerified": true,
+        "evidenceNotes": "Severe structural failure in asphalt layer, visible deep depression. Highly disruptive to active lane traffic.",
+        "detectedLanguage": "English",
+        "translatedDescription": null,
+        "extractedText": null,
+        "reasoning": "The image shows a large cavity in the roadway, aligning with the user's description. The location represents a high-traffic urban street, creating immediate swerving and collision hazards.",
+        "processedAt": "2026-06-27T12:49:08.514Z"
+      }
+    },
+    {
+      "id": "rep-102",
+      "title": "Desborde de basura en parque local",
+      "description": "Hay un montón de residuos y botellas acumuladas fuera de los contenedores en el parque de juegos para niños. Huele muy mal y atrae moscas.",
+      "category": "Sanitation",
+      "priority": "medium",
+      "status": "submitted",
+      "latitude": 47.6145,
+      "longitude": -122.3422,
+      "locationName": "Olympic Sculpture Park, Seattle, WA",
+      "imageUrl": "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&q=80&w=600",
+      "reporterName": "Anonymous Citizen",
+      "isAnonymous": true,
+      "createdAt": "2026-06-29T06:49:08.514Z",
+      "updatedAt": "2026-06-29T06:49:08.514Z",
+      "officialNotes": null,
+      "aiAnalysis": {
+        "classifiedCategory": "Sanitation",
+        "suggestedPriority": "medium",
+        "isEvidenceVerified": true,
+        "evidenceNotes": "Multiple trash bags, plastics, and debris overflowing onto the grass field.",
+        "detectedLanguage": "Spanish",
+        "translatedDescription": "There is a pile of waste and bottles accumulated outside the containers in the children's playground. It smells very bad and attracts flies.",
+        "extractedText": null,
+        "reasoning": "El usuario describe acumulación de basura en español. Se clasifica en 'Sanitation'. La prioridad es 'medium' porque, aunque es insalubre y está en una zona de juegos de niños, no presenta peligro de muerte inmediato.",
+        "processedAt": "2026-06-29T06:49:08.514Z"
+      }
+    },
+    {
+      "id": "rep-103",
+      "title": "Complete Street Light Outage",
+      "description": "Whole block is pitch black because all 3 street lamps are flickering or completely dead. Makes walking home from the light rail station feel very unsafe.",
+      "category": "Power Outage",
+      "priority": "medium",
+      "status": "under_review",
+      "latitude": 47.6083,
+      "longitude": -122.3278,
+      "locationName": "Broadway & E Denny Way, Seattle, WA",
+      "imageUrl": null,
+      "reporterName": "Elena Rostova",
+      "isAnonymous": false,
+      "createdAt": "2026-06-29T00:49:08.514Z",
+      "updatedAt": "2026-06-29T04:49:08.514Z",
+      "officialNotes": "City Light utility has received the ticket. Work scheduled for Monday morning.",
+      "aiAnalysis": {
+        "classifiedCategory": "Power Outage",
+        "suggestedPriority": "medium",
+        "isEvidenceVerified": false,
+        "evidenceNotes": "No photo provided. Categorized based purely on the text description.",
+        "detectedLanguage": "English",
+        "translatedDescription": null,
+        "extractedText": null,
+        "reasoning": "Text description points to complete street lighting failure across an urban block. Safety concern validated for pedestrians near transit corridors.",
+        "processedAt": "2026-06-29T00:49:08.514Z"
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "id": "not-1",
+      "reportId": "rep-101",
+      "reportTitle": "Major Pothole on Pine Street",
+      "type": "status_update",
+      "message": "Issue status updated to 'In Progress' by Official Public Works department.",
+      "timestamp": "2026-06-28T12:49:08.514Z",
+      "read": false
+    },
+    {
+      "id": "not-2",
+      "reportId": "rep-102",
+      "reportTitle": "Desborde de basura en parque local",
+      "type": "ai_analysis",
+      "message": "AI classified new Spanish report as 'Sanitation' (Medium Priority).",
+      "timestamp": "2026-06-29T06:49:08.514Z",
+      "read": false
+    }
+  ]
+}

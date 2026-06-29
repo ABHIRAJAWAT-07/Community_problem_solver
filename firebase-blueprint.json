@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "CivicReport": {
+      "title": "CivicReport",
+      "description": "A citizen filed public ticket representing local road, sanitation, light or safety hazards.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique report identifier." },
+        "title": { "type": "string", "description": "Brief description label of the issue." },
+        "description": { "type": "string", "description": "Detailed explanation, potentially multilingual." },
+        "category": { "type": "string", "enum": ["Pothole", "Sanitation", "Power Outage", "Water Leak", "Public Safety", "Other"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "in_progress", "resolved"] },
+        "latitude": { "type": "number", "description": "GPS coordinate Float." },
+        "longitude": { "type": "number", "description": "GPS coordinate Float." },
+        "locationName": { "type": "string", "description": "Address reference label." },
+        "imageUrl": { "type": "string", "description": "Base64 payload or storage CDN URI." },
+        "reporterName": { "type": "string" },
+        "isAnonymous": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "officialNotes": { "type": "string", "description": "Municipal department responses." }
+      },
+      "required": ["id", "title", "category", "priority", "status", "latitude", "longitude", "createdAt", "updatedAt"]
+    },
+    "SystemNotification": {
+      "title": "SystemNotification",
+      "description": "System event notices describing ticket status mutations and dispatcher dispatches.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "reportId": { "type": "string" },
+        "reportTitle": { "type": "string" },
+        "type": { "type": "string", "enum": ["status_update", "new_report", "ai_analysis"] },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "reportId", "reportTitle", "type", "message", "timestamp", "read"]
+    }
+  },
+  "firestore": {
+    "/reports/{reportId}": {
+      "schema": "CivicReport",
+      "description": "Public geo-positioned issues reported by citizens, read-accessible globally and write-curated by system dispatchers."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "SystemNotification",
+      "description": "Global notification feed tracking triage progress."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Civic Issue Reporting Platform",
+  "description": "An interactive civic-tech platform for citizens to report local issues, classified and analyzed in real-time by Gemini AI, with dynamic mapping and an official's management dashboard.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

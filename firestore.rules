@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Pillar 1)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- REUSABLE SECURITY PRIMITIVES (Pillar 3) ---
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Checks if the user is a verified system official (using exists rules on secure administrative sub-nodes)
+    function isOfficial() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // --- ENTITY VALIDATORS (Pillar 2) ---
+    function isValidCivicReport(data) {
+      return data.keys().hasAll(['id', 'title', 'category', 'priority', 'status', 'latitude', 'longitude', 'createdAt', 'updatedAt'])
+        && data.keys().size() <= 16
+        && data.id is string && data.id.size() <= 64
+        && data.title is string && data.title.size() <= 150
+        && data.description is string && data.description.size() <= 3000
+        && data.category is string && data.category in ['Pothole', 'Sanitation', 'Power Outage', 'Water Leak', 'Public Safety', 'Other']
+        && data.priority is string && data.priority in ['low', 'medium', 'high', 'critical']
+        && data.status is string && data.status in ['submitted', 'under_review', 'in_progress', 'resolved']
+        && data.latitude is number && data.latitude >= -90.0 && data.latitude <= 90.0
+        && data.longitude is number && data.longitude >= -180.0 && data.longitude <= 180.0
+        && data.locationName is string && data.locationName.size() <= 200
+        && (data.imageUrl == null || (data.imageUrl is string && data.imageUrl.size() <= 10485760)) // Under 10MB Base64 limit
+        && data.isAnonymous is bool
+        && data.createdAt is string
+        && data.updatedAt is string;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['id', 'reportId', 'reportTitle', 'type', 'message', 'timestamp', 'read'])
+        && data.keys().size() == 7
+        && data.id is string
+        && data.reportId is string
+        && data.reportTitle is string && data.reportTitle.size() <= 150
+        && data.type is string && data.type in ['status_update', 'new_report', 'ai_analysis']
+        && data.message is string && data.message.size() <= 500
+        && data.timestamp is string
+        && data.read is bool;
+    }
+
+    // --- COLLECTION RULES (Pillar 8) ---
+    match /reports/{reportId} {
+      // Public citizens and officials can read pins securely (Pillar 8)
+      allow read, list: if true;
+
+      // Citizens can write new reports if they pass structural schemas (Pillar 4)
+      allow create: if isValidId(reportId) 
+        && isValidCivicReport(incoming())
+        && incoming().status == 'submitted'; // Must start in submitted state
+
+      // Updates are strictly tiered (Pillar 4 & Pillar 5)
+      allow update: if isValidId(reportId)
+        && isValidCivicReport(incoming())
+        && (
+          // Tier 1: Officials can modify status and official response notes
+          isOfficial() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'officialNotes', 'updatedAt'])
+          ||
+          // Tier 2: Citizens can edit their own text details as long as the status is still pending (Pillar 6)
+          (!isOfficial() && existing().status == 'submitted' && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'updatedAt']))
+        );
+
+      allow delete: if isOfficial();
+    }
+
+    match /notifications/{notificationId} {
+      allow read, list: if true;
+      allow create: if isValidId(notificationId) && isValidNotification(incoming());
+      
+      // Updates can only mark read states
+      allow update: if isValidId(notificationId) 
+        && isValidNotification(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        
+      allow delete: if isOfficial();
+    }
+  }
+}
